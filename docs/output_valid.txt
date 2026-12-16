@@ -1,0 +1,18 @@
+Valid: 5, Invalid: 0
+
+--- Sorted by priority ---
+1 Login button not working high open
+3 App crashes on upload high in_progress
+4 Slow search results medium open
+2 Typo on home page low closed
+5 Dark mode colors wrong low open
+
+--- Search: 'search' ---
+4 Slow search results medium open
+
+--- Find ID 3 ---
+3 App crashes on upload high in_progress
+
+--- Summary ---
+Status: {'open': 3, 'closed': 1, 'in_progress': 1}
+Priority: {'high': 2, 'low': 2, 'medium': 1}

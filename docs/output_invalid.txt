@@ -1,0 +1,17 @@
+Valid: 1, Invalid: 3
+Record 2: title is missing
+Record 3: duplicate id 1
+Record 4: invalid priority
+
+--- Sorted by priority ---
+1 Valid issue high open
+
+--- Search: 'search' ---
+No issues
+
+--- Find ID 3 ---
+No issues
+
+--- Summary ---
+Status: {'open': 1}
+Priority: {'high': 1}
