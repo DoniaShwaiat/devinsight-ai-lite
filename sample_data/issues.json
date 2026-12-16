@@ -1,0 +1,7 @@
+[
+  {"id": 1, "title": "Login button not working", "priority": "high", "status": "open"},
+  {"id": 2, "title": "Typo on home page", "priority": "low", "status": "closed"},
+  {"id": 3, "title": "App crashes on upload", "priority": "high", "status": "in_progress"},
+  {"id": 4, "title": "Slow search results", "priority": "medium", "status": "open"},
+  {"id": 5, "title": "Dark mode colors wrong", "priority": "low", "status": "open"}
+]
