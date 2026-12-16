@@ -1,0 +1,31 @@
+# DevInsight AI Lite - Week 01
+
+Python utility that reads, validates, searches, sorts and summarizes software issues.
+
+**Student:** Donia
+**GitHub username:** DoniaShwaiat
+**This week's work:** https://github.com/DoniaShwaiat/devinsight-ai-lite.git
+
+## Setup
+Requires Python 3.10+. No external packages.
+
+    python -m venv .venv
+    .venv\Scripts\activate
+
+## Run
+    python src\main.py
+    python src\main.py sample_data\invalid.json
+    python src\main.py sample_data\empty.json
+
+Sample outputs are in the `docs` folder.
+
+## Validation rules
+- id: positive integer, unique
+- title: non-empty text
+- priority: low, medium, high
+- status: open, in_progress, closed
+
+## Big-O: sorting by priority
+`sort_by_priority` uses Python's `sorted()`, which takes O(n log n) time
+in the worst case, where n is the number of issues. Getting each priority
+rank is O(1) because there are only 3 priorities. Extra space is O(n).
