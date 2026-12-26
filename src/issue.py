@@ -22,7 +22,6 @@ class Issue:
         if self.status not in STATUSES:
             raise ValueError("invalid status")
 
-
 def build_issues(records):
     issues, errors, seen_ids = [], [], set()
     for number, record in enumerate(records, start=1):
