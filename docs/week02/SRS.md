@@ -1,4 +1,4 @@
-# Software Requirements Specification# Software Requirements Specification: DevInsight AI Lite
+# Software Requirements Specification: DevInsight AI Lite
 
 ## 1. Purpose
 A web system to report, review and resolve software issues.
