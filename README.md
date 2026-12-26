@@ -44,3 +44,6 @@ python src/main.py
 - [User Stories and Requirements Mapping](docs/week02/user-stories.md)
 - [Diagrams](docs/week02/diagrams.md)
 - [Project Board](https://github.com/users/DoniaShwaiat/projects/1)
+
+## Week 03: Backend and Database
+- [API, setup and sample responses](docs/week03/API.md)
