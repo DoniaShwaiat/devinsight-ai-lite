@@ -29,3 +29,18 @@ Sample outputs are in the `docs` folder.
 `sort_by_priority` uses Python's `sorted()`, which takes O(n log n) time
 in the worst case, where n is the number of issues. Getting each priority
 rank is O(1) because there are only 3 priorities. Extra space is O(n).
+## Student
+- Name: Donia Shwaiat
+- GitHub: DoniaShwaiat
+
+## How to Run
+```bash
+python src/main.py
+```
+
+## Week 02: Requirements and Design
+- [Users and Workflows](docs/week02/workflows.md)
+- [SRS](docs/week02/SRS.md)
+- [User Stories and Requirements Mapping](docs/week02/user-stories.md)
+- [Diagrams](docs/week02/diagrams.md)
+- [Project Board](https://github.com/users/DoniaShwaiat/projects/1)
