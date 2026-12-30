@@ -1,3 +1,4 @@
+from fastapi.staticfiles import StaticFiles
 from fastapi import Depends, FastAPI, HTTPException
 from sqlalchemy.exc import IntegrityError
 from sqlalchemy.orm import Session
@@ -74,3 +75,9 @@ def update_issue(issue_id: int, data: schemas.IssueUpdate,
 def delete_issue(issue_id: int, db: Session = Depends(get_db)):
     db.delete(find(db, models.Issue, issue_id))
     commit(db)
+@app.get("/users", response_model=list[schemas.UserOut])
+def list_users(db: Session = Depends(get_db)):
+    return db.query(models.User).all()
+
+
+app.mount("/", StaticFiles(directory="app/static", html=True), name="static")    

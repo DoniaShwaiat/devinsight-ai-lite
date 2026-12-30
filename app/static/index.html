@@ -1,0 +1,198 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>DevInsight AI Lite</title>
+<style>
+:root{--bg:#f3f6f8;--card:#fff;--ink:#17232e;--line:#c9d4dc;--accent:#175e7a;--bad:#a92f2f}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 "Segoe UI",sans-serif}
+main{max-width:760px;margin:auto;padding:16px}
+h1{color:var(--accent);margin:8px 0}
+section,article{background:var(--card);border:1px solid var(--line);border-radius:6px;padding:14px;margin:12px 0}
+article{border-left:6px solid var(--accent)}
+article.high{border-left-color:var(--bad)}
+h2,h3{margin:0 0 8px;font-size:1.1rem}
+input,select,textarea,button{font:inherit;padding:8px;border:1px solid var(--line);border-radius:4px;margin:4px 0}
+input,textarea,form select{width:100%}
+button{background:var(--accent);color:#fff;cursor:pointer}
+button.delete{background:var(--bad)}
+label{margin-right:8px}
+#msg{min-height:1.5em;font-weight:600}
+</style>
+</head>
+<body>
+<main>
+<h1>DevInsight AI Lite</h1>
+<p id="msg" role="status"></p>
+
+<section>
+  <h2>Add user</h2>
+  <form id="userForm">
+    <input name="name" placeholder="Name" maxlength="100" required>
+    <input name="email" type="email" placeholder="Email" maxlength="200" required>
+    <select name="role" aria-label="Role">
+      <option>reporter</option><option>reviewer</option><option>developer</option>
+    </select>
+    <button>Add user</button>
+  </form>
+</section>
+
+<section>
+  <h2>Report issue</h2>
+  <form id="issueForm">
+    <select name="reporter_id" id="reporter" aria-label="Reporter" required></select>
+    <input name="title" placeholder="Title" maxlength="200" required>
+    <textarea name="description" placeholder="Description" maxlength="2000" required></textarea>
+    <select name="priority" aria-label="Priority">
+      <option>low</option><option selected>medium</option><option>high</option>
+    </select>
+    <button>Report issue</button>
+  </form>
+</section>
+
+<section>
+  <h2>Issues</h2>
+  <label>Status <select id="fStatus"></select></label>
+  <label>Priority <select id="fPriority"></select></label>
+  <div id="list"></div>
+</section>
+</main>
+
+<script>
+const STATUSES = ["new","under_review","accepted","rejected","in_progress","resolved"];
+const PRIORITIES = ["low","medium","high"];
+const $ = id => document.getElementById(id);
+let users = [];
+
+function say(text, bad) {
+  $("msg").textContent = text;
+  $("msg").style.color = bad ? "var(--bad)" : "var(--accent)";
+}
+
+async function api(path, method = "GET", body) {
+  const res = await fetch(path, {
+    method,
+    headers: body ? {"Content-Type": "application/json"} : {},
+    body: body ? JSON.stringify(body) : undefined
+  });
+  if (!res.ok) {
+    const err = await res.json().catch(() => ({}));
+    const detail = Array.isArray(err.detail)
+      ? err.detail.map(e => e.loc.at(-1) + ": " + e.msg).join(", ")
+      : err.detail;
+    throw new Error(detail || "Request failed (" + res.status + ")");
+  }
+  return res.status === 204 ? null : res.json();
+}
+
+async function run(action, success) {
+  try {
+    await action();
+    if (success) say(success);
+  } catch (e) {
+    say(e.message, true);
+  }
+}
+
+function fill(select, items, first) {
+  select.replaceChildren();
+  if (first) select.add(new Option(first, ""));
+  items.forEach(v => select.add(new Option(v, v)));
+}
+
+function el(tag, text) {
+  const node = document.createElement(tag);
+  node.textContent = text;
+  return node;
+}
+
+async function loadUsers() {
+  users = await api("/users");
+  const select = $("reporter");
+  select.replaceChildren(new Option("Choose reporter", ""));
+  users.forEach(u => select.add(new Option(u.name + " (" + u.role + ")", u.id)));
+}
+
+async function loadIssues() {
+  const query = new URLSearchParams();
+  if ($("fStatus").value) query.set("status", $("fStatus").value);
+  if ($("fPriority").value) query.set("priority", $("fPriority").value);
+  const issues = await api("/issues?" + query);
+  $("list").replaceChildren(...issues.map(card));
+  if (!issues.length) $("list").append(el("p", "No issues to show."));
+}
+
+function card(issue) {
+  const box = document.createElement("article");
+  box.className = issue.priority;
+  const reporter = users.find(u => u.id === issue.reporter_id);
+
+  const status = document.createElement("select");
+  status.setAttribute("aria-label", "Status");
+  fill(status, STATUSES);
+  status.value = issue.status;
+
+  const assignee = document.createElement("select");
+  assignee.setAttribute("aria-label", "Assignee");
+  assignee.add(new Option("Unassigned", ""));
+  users.forEach(u => assignee.add(new Option(u.name, u.id)));
+  assignee.value = issue.assignee_id ?? "";
+
+  const update = changes => run(async () => {
+    await api("/issues/" + issue.id, "PATCH", changes);
+    await loadIssues();
+  }, "Issue updated");
+  status.onchange = () => update({status: status.value});
+  assignee.onchange = () =>
+    update({assignee_id: assignee.value ? Number(assignee.value) : null});
+
+  const del = el("button", "Delete");
+  del.className = "delete";
+  del.onclick = () => {
+    if (!confirm("Delete this issue?")) return;
+    run(async () => {
+      await api("/issues/" + issue.id, "DELETE");
+      await loadIssues();
+    }, "Issue deleted");
+  };
+
+  box.append(
+    el("h3", "#" + issue.id + " " + issue.title),
+    el("p", issue.description),
+    el("p", "Priority: " + issue.priority + ", reporter: " + (reporter ? reporter.name : issue.reporter_id)),
+    status, " ", assignee, " ", del
+  );
+  return box;
+}
+
+$("userForm").onsubmit = e => {
+  e.preventDefault();
+  run(async () => {
+    await api("/users", "POST", Object.fromEntries(new FormData(e.target)));
+    e.target.reset();
+    await loadUsers();
+    await loadIssues();
+  }, "User added");
+};
+
+$("issueForm").onsubmit = e => {
+  e.preventDefault();
+  run(async () => {
+    const data = Object.fromEntries(new FormData(e.target));
+    data.reporter_id = Number(data.reporter_id);
+    await api("/issues", "POST", data);
+    e.target.reset();
+    await loadIssues();
+  }, "Issue reported");
+};
+
+fill($("fStatus"), STATUSES, "All");
+fill($("fPriority"), PRIORITIES, "All");
+$("fStatus").onchange = $("fPriority").onchange = () => run(loadIssues);
+
+run(async () => { await loadUsers(); await loadIssues(); });
+</script>
+</body>
+</html>
