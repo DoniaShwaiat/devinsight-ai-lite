@@ -1,0 +1,25 @@
+text,label,group_id
+Dates are shown in the wrong order,bug,4
+"Hello team, dates are shown in the wrong order. Thanks",bug,4
+The page stays blank after refresh,bug,7
+"Hello team, the page stays blank after refresh. Thanks",bug,7
+Status changes are lost after reload,bug,8
+"Hello team, status changes are lost after reload. Thanks",bug,8
+Please support sorting by creation date,feature,18
+"Hello team, please support sorting by creation date. Thanks",feature,18
+Add keyboard shortcuts for common actions,feature,21
+"Hello team, add keyboard shortcuts for common actions. Thanks",feature,21
+Let users save their favorite filters,feature,22
+"Hello team, let users save their favorite filters. Thanks",feature,22
+Please document the environment variables,documentation,29
+"Hello team, please document the environment variables. Thanks",documentation,29
+The database schema is not described anywhere,documentation,30
+"Hello team, the database schema is not described anywhere. Thanks",documentation,30
+No explanation of the response error codes,documentation,32
+"Hello team, no explanation of the response error codes. Thanks",documentation,32
+Saving an issue takes too long,performance,40
+"Hello team, saving an issue takes too long. Thanks",performance,40
+Response time grows as more users connect,performance,45
+"Hello team, response time grows as more users connect. Thanks",performance,45
+Filtering takes several seconds to respond,performance,48
+"Hello team, filtering takes several seconds to respond. Thanks",performance,48

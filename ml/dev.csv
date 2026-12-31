@@ -1,0 +1,17 @@
+text,label,group_id
+The form accepts an empty title,bug,5
+"Hello team, the form accepts an empty title. Thanks",bug,5
+Logout fails and the session stays open,bug,12
+"Hello team, logout fails and the session stays open. Thanks",bug,12
+Please add a dark mode option,feature,13
+"Hello team, please add a dark mode option. Thanks",feature,13
+Support bulk editing of several issues,feature,24
+"Hello team, support bulk editing of several issues. Thanks",feature,24
+The setup guide lists the wrong Python version,documentation,27
+"Hello team, the setup guide lists the wrong python version. Thanks",documentation,27
+Add comments explaining the data models,documentation,36
+"Hello team, add comments explaining the data models. Thanks",documentation,36
+The server uses too much memory,performance,39
+"Hello team, the server uses too much memory. Thanks",performance,39
+The first request after startup is extremely slow,performance,43
+"Hello team, the first request after startup is extremely slow. Thanks",performance,43

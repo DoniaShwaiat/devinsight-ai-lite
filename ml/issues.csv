@@ -1,0 +1,98 @@
+text,label,group_id
+The app crashes when I click the login button,bug,1
+"Hello team, the app crashes when i click the login button. Thanks",bug,1
+Saving a new issue returns error 500,bug,2
+"Hello team, saving a new issue returns error 500. Thanks",bug,2
+The delete button does nothing,bug,3
+"Hello team, the delete button does nothing. Thanks",bug,3
+Dates are shown in the wrong order,bug,4
+"Hello team, dates are shown in the wrong order. Thanks",bug,4
+The form accepts an empty title,bug,5
+"Hello team, the form accepts an empty title. Thanks",bug,5
+Search returns results that do not match,bug,6
+"Hello team, search returns results that do not match. Thanks",bug,6
+The page stays blank after refresh,bug,7
+"Hello team, the page stays blank after refresh. Thanks",bug,7
+Status changes are lost after reload,bug,8
+"Hello team, status changes are lost after reload. Thanks",bug,8
+Arabic text appears as question marks,bug,9
+"Hello team, arabic text appears as question marks. Thanks",bug,9
+The same issue is created twice on submit,bug,10
+"Hello team, the same issue is created twice on submit. Thanks",bug,10
+The filter ignores the selected priority,bug,11
+"Hello team, the filter ignores the selected priority. Thanks",bug,11
+Logout fails and the session stays open,bug,12
+"Hello team, logout fails and the session stays open. Thanks",bug,12
+Please add a dark mode option,feature,13
+"Hello team, please add a dark mode option. Thanks",feature,13
+I would like to export issues to CSV,feature,14
+"Hello team, i would like to export issues to csv. Thanks",feature,14
+Add email notifications for new comments,feature,15
+"Hello team, add email notifications for new comments. Thanks",feature,15
+It would be useful to assign tags to issues,feature,16
+"Hello team, it would be useful to assign tags to issues. Thanks",feature,16
+Allow users to attach screenshots,feature,17
+"Hello team, allow users to attach screenshots. Thanks",feature,17
+Please support sorting by creation date,feature,18
+"Hello team, please support sorting by creation date. Thanks",feature,18
+Add a dashboard with issue statistics,feature,19
+"Hello team, add a dashboard with issue statistics. Thanks",feature,19
+We need a way to archive old issues,feature,20
+"Hello team, we need a way to archive old issues. Thanks",feature,20
+Add keyboard shortcuts for common actions,feature,21
+"Hello team, add keyboard shortcuts for common actions. Thanks",feature,21
+Let users save their favorite filters,feature,22
+"Hello team, let users save their favorite filters. Thanks",feature,22
+Please add an Arabic language interface,feature,23
+"Hello team, please add an arabic language interface. Thanks",feature,23
+Support bulk editing of several issues,feature,24
+"Hello team, support bulk editing of several issues. Thanks",feature,24
+The README does not explain how to install the project,documentation,25
+"Hello team, the readme does not explain how to install the project. Thanks",documentation,25
+API endpoints are missing example requests,documentation,26
+"Hello team, api endpoints are missing example requests. Thanks",documentation,26
+The setup guide lists the wrong Python version,documentation,27
+"Hello team, the setup guide lists the wrong python version. Thanks",documentation,27
+There is a typo in the installation instructions,documentation,28
+"Hello team, there is a typo in the installation instructions. Thanks",documentation,28
+Please document the environment variables,documentation,29
+"Hello team, please document the environment variables. Thanks",documentation,29
+The database schema is not described anywhere,documentation,30
+"Hello team, the database schema is not described anywhere. Thanks",documentation,30
+The run command in the docs is outdated,documentation,31
+"Hello team, the run command in the docs is outdated. Thanks",documentation,31
+No explanation of the response error codes,documentation,32
+"Hello team, no explanation of the response error codes. Thanks",documentation,32
+The contribution guide is missing,documentation,33
+"Hello team, the contribution guide is missing. Thanks",documentation,33
+A link in the README points to a missing page,documentation,34
+"Hello team, a link in the readme points to a missing page. Thanks",documentation,34
+The user guide does not mention filtering,documentation,35
+"Hello team, the user guide does not mention filtering. Thanks",documentation,35
+Add comments explaining the data models,documentation,36
+"Hello team, add comments explaining the data models. Thanks",documentation,36
+The issue list takes ten seconds to load,performance,37
+"Hello team, the issue list takes ten seconds to load. Thanks",performance,37
+Search is very slow with many records,performance,38
+"Hello team, search is very slow with many records. Thanks",performance,38
+The server uses too much memory,performance,39
+"Hello team, the server uses too much memory. Thanks",performance,39
+Saving an issue takes too long,performance,40
+"Hello team, saving an issue takes too long. Thanks",performance,40
+The page freezes while scrolling the table,performance,41
+"Hello team, the page freezes while scrolling the table. Thanks",performance,41
+CPU usage stays high when the app is idle,performance,42
+"Hello team, cpu usage stays high when the app is idle. Thanks",performance,42
+The first request after startup is extremely slow,performance,43
+"Hello team, the first request after startup is extremely slow. Thanks",performance,43
+Database queries slow down the dashboard,performance,44
+"Hello team, database queries slow down the dashboard. Thanks",performance,44
+Response time grows as more users connect,performance,45
+"Hello team, response time grows as more users connect. Thanks",performance,45
+Loading the statistics page lags badly,performance,46
+"Hello team, loading the statistics page lags badly. Thanks",performance,46
+The browser becomes unresponsive with large lists,performance,47
+"Hello team, the browser becomes unresponsive with large lists. Thanks",performance,47
+Filtering takes several seconds to respond,performance,48
+"Hello team, filtering takes several seconds to respond. Thanks",performance,48
+,bug,0

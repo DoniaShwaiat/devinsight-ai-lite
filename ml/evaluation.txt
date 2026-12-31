@@ -1,0 +1,49 @@
+Seed: 42 | Python 3.15.2 | scikit-learn 1.10.0 | pandas 3.1.2 | joblib 1.6.0
+Test samples: 24
+
+=== baseline ===
+               precision    recall  f1-score   support
+
+          bug      0.250     1.000     0.400         6
+documentation      0.000     0.000     0.000         6
+      feature      0.000     0.000     0.000         6
+  performance      0.000     0.000     0.000         6
+
+     accuracy                          0.250        24
+    macro avg      0.062     0.250     0.100        24
+ weighted avg      0.062     0.250     0.100        24
+
+
+=== model ===
+               precision    recall  f1-score   support
+
+          bug      0.000     0.000     0.000         6
+documentation      0.333     0.333     0.333         6
+      feature      0.750     1.000     0.857         6
+  performance      0.500     0.333     0.400         6
+
+     accuracy                          0.417        24
+    macro avg      0.396     0.417     0.398        24
+ weighted avg      0.396     0.417     0.398        24
+
+Confusion matrix ['bug', 'documentation', 'feature', 'performance']:
+[[0 4 0 2]
+ [2 2 2 0]
+ [0 0 6 0]
+ [4 0 0 2]]
+
+=== Wrong predictions ===
+true=bug | predicted=documentation | Dates are shown in the wrong order
+true=bug | predicted=documentation | Hello team, dates are shown in the wrong order. Thanks
+true=bug | predicted=performance | The page stays blank after refresh
+true=bug | predicted=performance | Hello team, the page stays blank after refresh. Thanks
+true=bug | predicted=documentation | Status changes are lost after reload
+true=bug | predicted=documentation | Hello team, status changes are lost after reload. Thanks
+true=documentation | predicted=feature | Please document the environment variables
+true=documentation | predicted=feature | Hello team, please document the environment variables. Thanks
+true=documentation | predicted=bug | No explanation of the response error codes
+true=documentation | predicted=bug | Hello team, no explanation of the response error codes. Thanks
+true=performance | predicted=bug | Saving an issue takes too long
+true=performance | predicted=bug | Hello team, saving an issue takes too long. Thanks
+true=performance | predicted=bug | Response time grows as more users connect
+true=performance | predicted=bug | Hello team, response time grows as more users connect. Thanks
