@@ -1,0 +1,21 @@
+text_a,text_b,duplicate
+The app crashes when I click the login button,Clicking login makes the application crash,1
+Search is very slow with many records,Searching takes forever when there are a lot of records,1
+Please add a dark mode option,Can you add a dark theme,1
+I would like to export issues to CSV,Add a way to download the issues as a CSV file,1
+The delete button does nothing,Pressing delete has no effect on the issue,1
+The README does not explain how to install the project,Installation steps are missing from the README,1
+The page stays blank after refresh,After refreshing I only see an empty page,1
+Saving an issue takes too long,It is very slow to save a new issue,1
+Add email notifications for new comments,Send me an email when someone comments,1
+Status changes are lost after reload,The status goes back to the old value after I reload the page,1
+The app crashes when I click the login button,Please add a dark mode option,0
+Search is very slow with many records,Search returns results that do not match,0
+The delete button does nothing,Add a button to archive old issues,0
+The README does not explain how to install the project,A link in the README points to a missing page,0
+Saving an issue takes too long,Saving a new issue returns error 500,0
+Add email notifications for new comments,Arabic text appears as question marks in comments,0
+The page stays blank after refresh,The page freezes while scrolling the table,0
+I would like to export issues to CSV,The issue list takes ten seconds to load,0
+Please document the environment variables,Database queries slow down the dashboard,0
+Let users save their favorite filters,The filter ignores the selected priority,0

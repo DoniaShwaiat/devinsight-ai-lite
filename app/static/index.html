@@ -27,24 +27,35 @@ label{margin-right:8px}
 <h1>DevInsight AI Lite</h1>
 <p id="msg" role="status"></p>
 
-<section>
-  <h2>Add user</h2>
+<section id="auth">
+  <h2>Log in</h2>
+  <form id="loginForm">
+    <input name="email" type="email" placeholder="Email" maxlength="200" required>
+    <input name="password" type="password" placeholder="Password" maxlength="128" required>
+    <button>Log in</button>
+  </form>
+  <h2>Create account</h2>
   <form id="userForm">
     <input name="name" placeholder="Name" maxlength="100" required>
     <input name="email" type="email" placeholder="Email" maxlength="200" required>
-    <select name="role" aria-label="Role">
-      <option>reporter</option><option>reviewer</option><option>developer</option>
-    </select>
-    <button>Add user</button>
+    <input name="password" type="password" placeholder="Password (10+ characters)" minlength="10" maxlength="128" required>
+    <button>Register</button>
   </form>
 </section>
 
+<div id="app" hidden>
+<p><span id="who"></span> <button id="logout">Log out</button></p>
 <section>
   <h2>Report issue</h2>
   <form id="issueForm">
-    <select name="reporter_id" id="reporter" aria-label="Reporter" required></select>
     <input name="title" placeholder="Title" maxlength="200" required>
     <textarea name="description" placeholder="Description" maxlength="2000" required></textarea>
+    <button type="button" id="suggest">Get AI suggestion</button>
+    <p id="ai"></p>
+    <select name="category" aria-label="Category" required>
+      <option value="">Choose category</option>
+      <option>bug</option><option>feature</option><option>documentation</option><option>performance</option>
+    </select>
     <select name="priority" aria-label="Priority">
       <option>low</option><option selected>medium</option><option>high</option>
     </select>
@@ -58,6 +69,7 @@ label{margin-right:8px}
   <label>Priority <select id="fPriority"></select></label>
   <div id="list"></div>
 </section>
+</div>
 </main>
 
 <script>
@@ -65,6 +77,7 @@ const STATUSES = ["new","under_review","accepted","rejected","in_progress","reso
 const PRIORITIES = ["low","medium","high"];
 const $ = id => document.getElementById(id);
 let users = [];
+let current = null;
 
 function say(text, bad) {
   $("msg").textContent = text;
@@ -110,9 +123,6 @@ function el(tag, text) {
 
 async function loadUsers() {
   users = await api("/users");
-  const select = $("reporter");
-  select.replaceChildren(new Option("Choose reporter", ""));
-  users.forEach(u => select.add(new Option(u.name + " (" + u.role + ")", u.id)));
 }
 
 async function loadIssues() {
@@ -158,32 +168,95 @@ function card(issue) {
     }, "Issue deleted");
   };
 
+  const similar = el("button", "Similar issues");
+  const results = document.createElement("div");
+  similar.onclick = () => run(async () => {
+    const found = await api("/issues/" + issue.id + "/similar");
+    results.replaceChildren();
+    if (!found.length) results.append(el("p", "No similar issues found."));
+    found.forEach(match => {
+      const line = el("p", "#" + match.id + " " + match.title + " (score " + match.score + ") ");
+      if (current.role === "reviewer" && !issue.duplicate_of_id) {
+        const mark = el("button", "Mark #" + issue.id + " as duplicate of this");
+        mark.onclick = () => run(async () => {
+          await api("/issues/" + issue.id + "/duplicate", "POST", {duplicate_of_id: match.id});
+          await loadIssues();
+        }, "Marked as duplicate");
+        line.append(mark);
+      }
+      results.append(line);
+    });
+  });
+
   box.append(
     el("h3", "#" + issue.id + " " + issue.title),
     el("p", issue.description),
     el("p", "Priority: " + issue.priority + ", reporter: " + (reporter ? reporter.name : issue.reporter_id)),
-    status, " ", assignee, " ", del
+    el("p", "Category: " + issue.category + (issue.predicted_category ?
+      " (model suggested " + issue.predicted_category + ", " + Math.round(issue.prediction_confidence * 100) + "%)" : "") +
+      (issue.duplicate_of_id ? ", duplicate of #" + issue.duplicate_of_id : "")),
+    status, " ", assignee, " ", similar, " ", del, results
   );
   return box;
+}
+
+async function start() {
+  try {
+    current = await api("/auth/me");
+  } catch (e) {
+    current = null;
+  }
+  $("auth").hidden = !!current;
+  $("app").hidden = !current;
+  if (!current) return;
+  $("who").textContent = current.name + " (" + current.role + ")";
+  await loadUsers();
+  await loadIssues();
 }
 
 $("userForm").onsubmit = e => {
   e.preventDefault();
   run(async () => {
-    await api("/users", "POST", Object.fromEntries(new FormData(e.target)));
+    await api("/auth/register", "POST", Object.fromEntries(new FormData(e.target)));
     e.target.reset();
-    await loadUsers();
-    await loadIssues();
-  }, "User added");
+  }, "Account created, now log in");
 };
+
+$("loginForm").onsubmit = e => {
+  e.preventDefault();
+  run(async () => {
+    await api("/auth/login", "POST", Object.fromEntries(new FormData(e.target)));
+    e.target.reset();
+    await start();
+  }, "Logged in");
+};
+
+$("logout").onclick = () => run(async () => {
+  await api("/auth/logout", "POST");
+  await start();
+}, "Logged out");
+
+$("suggest").onclick = () => run(async () => {
+  const form = $("issueForm");
+  const found = await api("/insights/analyze", "POST", {
+    title: form.elements.title.value,
+    description: form.elements.description.value
+  });
+  let text = found.category ?
+    "Suggestion: " + found.category + " (" + Math.round(found.confidence * 100) + "%). You decide." :
+    "No suggestion available.";
+  if (found.related.length) {
+    text += " Possibly similar: " + found.related.map(r => "#" + r.id + " " + r.title).join(", ");
+  }
+  $("ai").textContent = text;
+});
 
 $("issueForm").onsubmit = e => {
   e.preventDefault();
   run(async () => {
-    const data = Object.fromEntries(new FormData(e.target));
-    data.reporter_id = Number(data.reporter_id);
-    await api("/issues", "POST", data);
+    await api("/issues", "POST", Object.fromEntries(new FormData(e.target)));
     e.target.reset();
+    $("ai").textContent = "";
     await loadIssues();
   }, "Issue reported");
 };
@@ -192,7 +265,7 @@ fill($("fStatus"), STATUSES, "All");
 fill($("fPriority"), PRIORITIES, "All");
 $("fStatus").onchange = $("fPriority").onchange = () => run(loadIssues);
 
-run(async () => { await loadUsers(); await loadIssues(); });
+run(start);
 </script>
 </body>
 </html>

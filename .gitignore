@@ -2,3 +2,7 @@
 __pycache__/
 
 *.db
+
+.env
+code.zip
+week06.zip

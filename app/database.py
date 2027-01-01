@@ -1,8 +1,9 @@
 import os
 from sqlalchemy import create_engine, event
 from sqlalchemy.orm import DeclarativeBase, sessionmaker
+from app import config  # noqa: F401  (loads .env first)
 
-DATABASE_URL = os.getenv("DATABASE_URL", "sqlite:///./devinsight.db")
+DATABASE_URL = os.getenv("DATABASE_URL", "sqlite:///./devinsight_v6.db")
 engine = create_engine(DATABASE_URL, connect_args={"check_same_thread": False})
 
 

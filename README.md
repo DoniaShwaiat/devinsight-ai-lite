@@ -51,3 +51,6 @@ python src/main.py
 
 ## Week 05
 [Issue-category classifier](ml/README.md)
+
+## Week 06: Integration and Security
+[Features, run instructions and known limits](docs/week06/README.md)
