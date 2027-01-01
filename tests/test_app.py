@@ -2,7 +2,7 @@ import pytest
 from fastapi.testclient import TestClient
 
 from app import models
-from app.database import Base, SessionLocal, engine
+from app.database import Base, SessionLocal, engine, normalize_url
 from app.main import app
 
 PASSWORD = "a-long-test-password"
@@ -83,3 +83,21 @@ def test_cookie_flags_and_wrong_password(client):
                        json={"email": "a@example.com", "password": PASSWORD})
     cookie = good.headers["set-cookie"].lower()
     assert "httponly" in cookie and "samesite=lax" in cookie
+
+
+def test_health_is_public(client):
+    assert client.get("/health").json() == {
+        "status": "ok", "database": "ok", "model_loaded": True}
+
+
+def test_invalid_issue_is_rejected(client):
+    me = login(client, "a")
+    for change in ({"title": "   "}, {"category": "other"}, {"priority": "urgent"}):
+        response = client.post("/issues", json={**ISSUE, **change}, headers=me)
+        assert response.status_code == 422
+    assert client.get("/issues", headers=me).json() == []
+
+
+def test_neon_url_uses_psycopg():
+    assert normalize_url("postgresql://u:p@host/db") == "postgresql+psycopg://u:p@host/db"
+    assert normalize_url("sqlite:///x.db") == "sqlite:///x.db"

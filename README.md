@@ -4,7 +4,7 @@ Python utility that reads, validates, searches, sorts and summarizes software is
 
 **Student:** Donia
 **GitHub username:** DoniaShwaiat
-**This week's work:** https://github.com/DoniaShwaiat/devinsight-ai-lite/tree/main/ml
+**This week's work:** https://github.com/DoniaShwaiat/devinsight-ai-lite/tree/main/docs/week07
 
 ## Setup
 Requires Python 3.10+. No external packages.
@@ -54,3 +54,6 @@ python src/main.py
 
 ## Week 06: Integration and Security
 [Features, run instructions and known limits](docs/week06/README.md)
+
+## Week 07: Testing and Free Deployment
+[Tests, deployment and evidence](docs/week07/README.md)

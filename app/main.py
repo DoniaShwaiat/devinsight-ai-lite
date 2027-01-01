@@ -1,15 +1,19 @@
+import logging
 from contextlib import asynccontextmanager
 
 from fastapi import Depends, FastAPI, HTTPException, Request, Response
 from fastapi.exceptions import RequestValidationError
 from fastapi.responses import JSONResponse
 from fastapi.staticfiles import StaticFiles
-from sqlalchemy.exc import IntegrityError
+from sqlalchemy import text
+from sqlalchemy.exc import IntegrityError, SQLAlchemyError
 from sqlalchemy.orm import Session
 
 from app import ai, config, models, schemas, security
 from app.database import Base, engine, get_db
 from app.security import current_user
+
+logger = logging.getLogger("uvicorn.error")
 
 
 @asynccontextmanager
@@ -64,6 +68,19 @@ def related_issues(db: Session, title: str, description: str, skip_id=None):
     return sorted(found, key=lambda item: item["score"], reverse=True)[:3]
 
 
+# ---------- health ----------
+
+@app.get("/health")
+def health(request: Request, db: Session = Depends(get_db)):
+    try:
+        db.execute(text("SELECT 1"))
+    except SQLAlchemyError:
+        logger.exception("Health check: database unreachable")
+        raise HTTPException(503, "Database unavailable")
+    return {"status": "ok", "database": "ok",
+            "model_loaded": request.app.state.model is not None}
+
+
 # ---------- accounts ----------
 
 @app.post("/auth/register", response_model=schemas.UserOut, status_code=201)
@@ -116,6 +133,7 @@ def create_issue(data: schemas.IssueCreate, request: Request,
                          prediction_confidence=confidence)
     db.add(issue)
     commit(db)
+    logger.info("Issue %s created", issue.id)
     return issue
 
 
@@ -128,7 +146,7 @@ def list_issues(status: schemas.Status | None = None,
         query = query.filter(models.Issue.status == status)
     if priority:
         query = query.filter(models.Issue.priority == priority)
-    return query.all()
+    return query.order_by(models.Issue.id).all()
 
 
 @app.get("/issues/{issue_id}", response_model=schemas.IssueOut)
